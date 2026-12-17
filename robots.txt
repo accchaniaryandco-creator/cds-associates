@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://accchaniaryandco-creator.github.io/cds-associates/sitemap.xml
