@@ -200,3 +200,51 @@ a.panel:hover{transform:translateY(-2px)}
 .facts b{font-variant-numeric:lining-nums tabular-nums}
 @media(max-width:699px){h1{font-size:clamp(34px,10vw,48px)}.hero{padding:36px 0 44px}section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){.btn,.index a,.panel,.index .go{transition:none}.btn:active,a.panel:hover{transform:none}}
+/* ref-informed refinements (ideas from accounting/editorial/consulting design references; no code copied) */
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lnk);outline-offset:3px;border-radius:2px}
+.eyebrow{letter-spacing:.2em;font-size:12px}
+.prose p,.lead{max-width:64ch}
+.sechead{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin:0 0 22px;font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sechead b{color:var(--lnk);font-weight:500}
+.btn{min-height:48px}
+/* ledger table */
+.cal-tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:0 0 22px}
+label{font-weight:600;font-size:14px;display:block;margin:0 0 6px}
+input[type=text],select,textarea{width:100%;min-height:50px;padding:11px 14px;font:400 16px "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--surf);border:1px solid var(--mut);border-radius:3px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--lnk)}
+.cal-tools select{width:auto;min-width:200px}
+.ledger-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger-t caption{text-align:left;color:var(--mut);font-size:14px;padding:0 0 12px}
+.ledger-t th,.ledger-t td{text-align:left;padding:12px 10px 12px 0;vertical-align:top;border-bottom:1px dotted var(--mut)}
+.ledger-t thead th{font:600 12px "Public Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px solid var(--ink)}
+.ledger-t .mh th{font:500 22px Fraunces,Georgia,serif;padding-top:34px;border-bottom:1.5px solid var(--ink);color:var(--ink)}
+.ledger-t td:first-child{white-space:nowrap;font-weight:600}
+.ledger-t small{display:block;color:var(--mut);font-size:13.5px}
+.ledger-t a{font-size:14.5px}
+.cal-note{border-left:3px solid var(--lnk);padding:4px 0 4px 16px;margin:0 0 26px;max-width:64ch}
+@media(max-width:699px){
+ .ledger-t thead{position:absolute;left:-999px}
+ .ledger-t,.ledger-t tbody,.ledger-t tr,.ledger-t td,.ledger-t th{display:block}
+ .ledger-t tr:not(.mh){padding:12px 0;border-bottom:1px dotted var(--mut)}
+ .ledger-t td{border:0;padding:2px 0}
+ .ledger-t td::before{content:attr(data-l);display:block;font:600 11px "Public Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+ .ledger-t .mh th{display:block}
+}
+/* team */
+.team{display:grid;gap:22px}
+.person{border:1px solid var(--line);background:var(--surf);padding:22px;display:grid;gap:14px;max-width:560px}
+.person .mono{width:84px;height:84px;font-size:26px;transform:none}
+.person h3{margin:0}.person p{margin:0;color:var(--mut)}
+/* enquiry */
+.enq{max-width:620px;border:1px solid var(--line);background:var(--surf);padding:24px}
+.enq fieldset{border:0;margin:0;padding:0;min-width:0}
+.enq legend{font:500 22px Fraunces,Georgia,serif;padding:0;margin:0 0 14px}
+.enq .fld{margin:0 0 16px}
+.enq .err{color:#9B2C2C;font-size:14px;margin:6px 0 0;min-height:0}
+@media(prefers-color-scheme:dark){.enq .err{color:#FF9B9B}}
+.enq [aria-invalid=true]{border-color:#9B2C2C}
+.enq .prog{font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.enq .bar2{height:3px;background:var(--line);margin:0 0 18px}.enq .bar2 i{display:block;height:100%;background:var(--lnk);width:33%;transition:width .25s}
+.enq .btns{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.enq .bar2 i{transition:none}}
