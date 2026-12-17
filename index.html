@@ -100,8 +100,20 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:99}
 .rise{animation:rise .8s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.facts{background:var(--surf);border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.facts li{padding:18px 12px 18px 0;border-top:1px solid var(--line)}
+.facts li:nth-child(-n+2){border-top:0}
+.facts b{display:block;font:500 clamp(22px,4.6vw,30px)/1.15 Fraunces,Georgia,serif}
+.facts span{font-size:13.5px;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1.5px solid var(--line);max-width:640px}
+.tl li{position:relative;padding:0 0 32px 18px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-29px;top:9px;width:11px;height:11px;border-radius:3px;background:var(--bg);border:2px solid var(--lnk)}
+.tl time{font:600 15px Fraunces,Georgia,serif;color:var(--lnk)}
+.tl h3{margin:2px 0 4px}.tl p{margin:0;color:var(--mut);max-width:52ch}
 .hbtn{display:none}
-@media(min-width:700px){.svcs{grid-template-columns:1fr 1fr;column-gap:56px}.about,.contact{grid-template-columns:1fr 1fr}.hero .wrap{grid-template-columns:1.2fr .8fr;align-items:center;padding-top:88px;padding-bottom:96px}section{padding:96px 0}#areas{padding:56px 0}#contact{padding-bottom:112px}}
+@media(min-width:700px){.facts ul{grid-template-columns:repeat(4,1fr)}.facts li{border-top:0;padding:26px 16px 26px 0}.svcs{grid-template-columns:1fr 1fr;column-gap:56px}.about,.contact{grid-template-columns:1fr 1fr}.hero .wrap{grid-template-columns:1.2fr .8fr;align-items:center;padding-top:88px;padding-bottom:96px}section{padding:96px 0}#areas{padding:56px 0}#contact{padding-bottom:112px}}
 @media(min-width:960px){nav.menu{display:flex;gap:26px}nav.menu a{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:500}nav.menu a:hover{color:var(--ink)}.dock{display:none}footer{padding-bottom:36px}.hbtn{display:flex}}
 @media(max-width:420px){.brand small{display:none}.wrap{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.ledger .tot{animation:none}*{transition:none!important}}
@@ -110,12 +122,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
 {
  "@context":"https://schema.org",
  "@type":["AccountingService","LocalBusiness"],
+ "foundingDate":"2018-11-12",
  "name":"C D S & Associates",
  "alternateName":"CA Devansh Chaniary – C D S & Associates",
  "description":"Chartered Accountants in Vasai East offering GST, income tax, TDS/TCS, audit, accounting, ROC compliance and certification services.",
  "url":"https://accchaniaryandco-creator.github.io/cds-associates/",
  "telephone":"+918329742320",
- "contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+919004602724","availableLanguage":["English","Hindi"],"description":"WhatsApp"}],
  "email":"acc.chaniaryandco@gmail.com",
  "address":{"@type":"PostalAddress","streetAddress":"Shop No 4, Shivdarshan Apartment, Nirmala, Nalasopara–Vasai Link Road, Opp. Saraswat Bank, Jay Vijay Nagar, Yashvant Viva Township","addressLocality":"Vasai East","addressRegion":"Maharashtra","postalCode":"401208","addressCountry":"IN"},
  "geo":{"@type":"GeoCoordinates","latitude":19.4084,"longitude":72.8273},
@@ -162,7 +174,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
    <span class="mono" aria-hidden="true">CDS</span>
    <span><b>C D S &amp; Associates</b><small>Chartered Accountants</small></span>
   </a>
-  <nav class="menu" aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <nav class="menu" aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <div class="btns hbtn">
    <a class="btn" href="tel:+918329742320" aria-label="Call C D S &amp; Associates">Call</a>
    <a class="btn wa" href="https://wa.me/919004602724" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
@@ -178,7 +190,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
   <p>C D S &amp; Associates, Chartered Accountants, provides GST, income tax, TDS, audit, accounting and company law compliance services from Vasai East, Palghar, with online services across India.</p>
   <div class="btns">
    <a class="btn fill" href="tel:+918329742320"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call +91 83297 42320</a>
-   <a class="btn wa" href="https://wa.me/919004602724" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.300 18.800z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 .8c-1-.4-1.800-1.200-2.200-2.200l.8-1-1-2z"/></svg>WhatsApp +91 90046 02724</a>
+   <a class="btn wa" href="https://wa.me/919004602724" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.300 18.800z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 .8c-1-.4-1.800-1.200-2.200-2.200l.8-1-1-2z"/></svg>WhatsApp</a>
   </div>
   </div>
   <svg class="ledger rise" viewBox="0 0 400 440" role="img" aria-label="Illustration of an accounting ledger page">
@@ -195,6 +207,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
 </svg>
  </div>
 </div>
+
+<div class="facts"><div class="wrap"><ul aria-label="Firm at a glance">
+ <li><b>Est. 2018</b><span>Practice at Vasai East</span></li>
+ <li><b>FCA, ICAI</b><span>Led by CA Devansh Chaniary</span></li>
+ <li><b>Vasai East</b><span>In-person office, PIN 401208</span></li>
+ <li><b>All India</b><span>Online services</span></li>
+</ul></div></div>
 
 <section id="services"><div class="wrap">
  <h2>Our Services</h2>
@@ -227,6 +246,15 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
  </div>
 </div></section>
 
+<section id="journey"><div class="wrap">
+ <h2>Our Journey</h2>
+ <p class="lead">A practice built at one address in Vasai East.</p>
+ <ol class="tl">
+  <li><time datetime="2018-11">2018</time><h3>Practice established at Vasai East</h3><p>C D S &amp; Associates opened its office at Vasai East, Palghar, led by CA Devansh Chaniary, FCA.</p></li>
+  <li><time>Today</time><h3>Taxation, audit and compliance</h3><p>GST, income tax, TDS/TCS, audit, accounting and company law compliance, in person at Vasai East and online across India, along with free GST, Tally and TDS utilities for accounting professionals.</p></li>
+ </ol>
+</div></section>
+
 <section id="areas"><div class="wrap">
  <h2>Areas Served</h2>
  <p class="lead">In-person appointments at our Vasai East office; online services across India.</p>
@@ -253,7 +281,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
    <dt>Firm</dt><dd>CA Devansh Chaniary – C D S &amp; Associates, Chartered Accountants</dd>
    <dt>Address</dt><dd><address>Shop No 4, Shivdarshan Apartment, Nirmala, Nalasopara–Vasai Link Road, Opp. Saraswat Bank, Jay Vijay Nagar, Yashvant Viva Township, Vasai East, Palghar, Maharashtra 401208</address></dd>
    <dt>Phone</dt><dd><a href="tel:+918329742320">+91 83297 42320</a></dd>
-   <dt>WhatsApp</dt><dd><a href="https://wa.me/919004602724" target="_blank" rel="noopener">+91 90046 02724</a></dd>
+   <dt>WhatsApp</dt><dd><a href="https://wa.me/919004602724" target="_blank" rel="noopener">Chat on WhatsApp</a></dd>
    <dt>Email</dt><dd><a href="mailto:acc.chaniaryandco@gmail.com">acc.chaniaryandco@gmail.com</a></dd>
    <dt>Hours</dt><dd>Mon–Sat 10:30 AM–7:30 PM. Sunday closed. By appointment.</dd>
    <dt>Map</dt><dd><a href="https://share.google/wPkhdDYmcC7r0mtL6" target="_blank" rel="noopener">Open in Google Maps</a></dd>
