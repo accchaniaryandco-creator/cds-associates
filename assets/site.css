@@ -302,3 +302,8 @@ section{padding:88px 0}
 .index .ent .sub{font-weight:600;color:var(--ink);font-size:14px}
 .index .ent .go{display:inline;padding:0;grid-column:2;text-decoration:none}
 .index .ent .go::before{content:none;counter-increment:none}
+.prose ul{padding-left:20px}.prose li{margin:6px 0}
+.pagehead .meta{color:var(--mut);font-size:14px;margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tbl thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px solid var(--ink)}
+.src a{word-break:break-word}.disc{margin-top:28px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+.ucard h3 a{color:inherit;text-decoration:none}
