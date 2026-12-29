@@ -296,3 +296,9 @@ section{padding:88px 0}
 @media(min-width:960px){.site-foot{padding-bottom:58px}#menu>a,#menu{display:flex;gap:25px;align-items:center}#menu a{padding:8px 0;border:0}#menu a:hover,#menu a[aria-current=page]{box-shadow:none;text-decoration:underline;text-decoration-color:#B69A62;text-underline-offset:7px}.navbtn{display:none}}
 @media(max-width:959px){#menu a{padding:12px 0;border-bottom:1px solid var(--line)}.ws{display:none}.wm{font-size:21px}.bar{min-height:70px}}
 @media(max-width:699px){.folio{box-shadow:none;max-width:none}section{padding:56px 0}}
+
+.index .ent{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:20px 0}
+.index .ent::before{counter-increment:n;content:counter(n,decimal-leading-zero);font:500 15px "Playfair Display",Georgia,serif;color:var(--lnk);padding-top:5px}
+.index .ent .sub{font-weight:600;color:var(--ink);font-size:14px}
+.index .ent .go{display:inline;padding:0;grid-column:2;text-decoration:none}
+.index .ent .go::before{content:none;counter-increment:none}
