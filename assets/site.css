@@ -307,3 +307,9 @@ section{padding:88px 0}
 .tbl{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px}.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tbl thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px solid var(--ink)}
 .src a{word-break:break-word}.disc{margin-top:28px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
 .ucard h3 a{color:inherit;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.navbtn{min-height:44px}
+.tap{display:inline-block;padding:9px 0}
+.index .ent .go{display:inline-block;justify-self:start;padding:11px 0;grid-row:auto}
+@media(max-width:699px){.site-foot li a{display:inline-block;padding:12px 0}}
+@media(max-width:959px){html{scroll-padding-bottom:90px}}

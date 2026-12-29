@@ -17,22 +17,21 @@
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var dark = matchMedia('(prefers-color-scheme: dark)').matches;
     var lineCol = dark ? '111,214,197' : '11,94,85', goldCol = '227,169,43';
-    var mx = 0, my = 0, tx = 0, ty = 0, running = true, t0 = performance.now();
+    var mx = 0, my = 0, tx = 0, ty = 0;
+    var raf = 0, ran = 0, last = 0, seen = true, LIMIT = 6000, COLS = 26, ROWS = 14, SP = 1;
     function size(){ var r = hero.getBoundingClientRect(); W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); addEventListener('resize', size);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); COLS = W < 700 ? 16 : 26; draw(); }
+    addEventListener('resize', size);
     hero.addEventListener('pointermove', function(e){ var r = hero.getBoundingClientRect();
       tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
-    var COLS = W < 700 ? 16 : 26, ROWS = 14, SP = 1;
     function proj(x, y, z, rotY, rotX){
       var cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
       var X = x * cy - z * sy, Z = x * sy + z * cy;
       var Y = y * cx - Z * sx; Z = y * sx + Z * cx;
       var f = 5.5 / (Z + 7); var n = W < 700; return [W * (n ? .5 : .62) + X * f * W * (n ? .16 : .09), H * (n ? .32 : .58) + Y * f * W * (n ? .16 : .09), f]; }
-    function frame(now){
-      if (!running) return;
-      var t = Math.max(0, now - t0) / 1000; mx += (tx - mx) * .04; my += (ty - my) * .04;
+    function draw(){
+      var t = ran / 1000;
       ctx.clearRect(0, 0, W, H);
       var rotY = -.55 + mx * .35 + Math.sin(t * .15) * .08, rotX = .95 + my * .2;
       var pts = [];
@@ -43,7 +42,7 @@
           pts[j][i] = proj(x, y, z, rotY, rotX); } }
       ctx.lineWidth = 1;
       for (j = 0; j < ROWS; j++) for (i = 0; i < COLS; i++) {
-        var p = pts[j][i], a = Math.max(0, Math.min(.5, (p[2] - .45) * 1.1));
+        var p = pts[j][i], a = Math.max(0, Math.min(.5, (p[2] - .45) * 1.1)) * (W < 700 ? .5 : 1);
         ctx.strokeStyle = 'rgba(' + lineCol + ',' + a.toFixed(3) + ')';
         if (i < COLS - 1) { var q = pts[j][i + 1]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
         if (j < ROWS - 1) { var r2 = pts[j + 1][i]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(r2[0], r2[1]); ctx.stroke(); }
@@ -52,14 +51,21 @@
       for (var k = 0; k < 4; k++) {
         var jj = (3 + k * 3) % ROWS, ii = Math.floor((t * 2 + k * 5) % COLS), p2 = pts[jj][ii];
         ctx.fillStyle = 'rgba(' + goldCol + ',.85)'; ctx.beginPath(); ctx.arc(p2[0], p2[1], 2.6 * p2[2] + 1, 0, 6.283); ctx.fill(); }
-      requestAnimationFrame(frame);
     }
-    /* pause when hero is off screen or tab hidden, to save battery */
+    function frame(now){
+      raf = 0; if (last) ran += Math.min(now - last, 100); last = now;
+      mx += (tx - mx) * .04; my += (ty - my) * .04; draw();
+      if (ran < LIMIT) raf = requestAnimationFrame(frame);
+    }
+    /* one loop only; runs while the hero is on screen and the tab visible, then rests after ~6s */
+    function start(){ if (!raf && seen && !document.hidden && ran < LIMIT) { last = 0; raf = requestAnimationFrame(frame); } }
+    function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; }
+    size();
     if ('IntersectionObserver' in window) new IntersectionObserver(function(en){
-      var v = en[0].isIntersecting; if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false;
+      seen = en[en.length - 1].isIntersecting; if (seen) start(); else stop();
     }).observe(hero);
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) running = false; else if (!running) { running = true; requestAnimationFrame(frame); } });
-    requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else start(); });
+    start();
   }
 
   /* 2. Cards tilt in 3D towards the pointer. */
