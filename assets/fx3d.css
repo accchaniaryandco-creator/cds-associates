@@ -19,6 +19,7 @@
 .mega p{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .mega a{display:block;padding:7px 0;font-size:15px;border:0}
 .mega .all{margin-top:6px;font-weight:600;color:var(--lnk)}
+.mega a+p{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 .dd.open .mega{display:block}}
 /* Updates cards */
 .upd{padding:64px 0;border-bottom:1px solid var(--line)}
