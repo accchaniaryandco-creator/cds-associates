@@ -299,3 +299,5 @@ section{padding:88px 0}
 @media(max-width:699px){.site-foot li a{display:inline-block;padding:12px 0}}
 @media(max-width:959px){html{scroll-padding-bottom:90px}}
 .site-foot a:focus-visible,.cta a:focus-visible{outline:2.5px solid #E3A92B;outline-offset:3px}
+.person.haspic{max-width:640px;align-items:center}.person img{display:block;width:100%;max-width:240px;height:auto}
+@media(min-width:600px){.person.haspic{grid-template-columns:200px 1fr;gap:26px}}
