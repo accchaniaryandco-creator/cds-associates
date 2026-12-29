@@ -68,8 +68,8 @@
     start();
   }
 
-  /* 2. Cards tilt in 3D towards the pointer. */
-  var cards = document.querySelectorAll('.index a, .folio, .facts li, .offices article, .office, .card, .ucard, .wgrid a');
+  /* 2. Only the "I am a" cards tilt towards the pointer. */
+  var cards = document.querySelectorAll('.wgrid a');
   cards.forEach(function(el){
     el.classList.add('fx-tilt');
     el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect();
@@ -79,7 +79,7 @@
   });
 
   /* 3. Sections rise into place on scroll. */
-  var secs = document.querySelectorAll('main section, body > section, .facts');
+  var secs = document.querySelectorAll('main section, body > section');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('fx-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     secs.forEach(function(s){ var r = s.getBoundingClientRect(); if (r.top > innerHeight) { s.classList.add('fx-rise'); io.observe(s); } });
