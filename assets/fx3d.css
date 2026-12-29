@@ -41,3 +41,10 @@
 .wgrid b{display:block;font:500 21px "Playfair Display",Georgia,serif;margin-bottom:4px}
 .wgrid span{color:var(--mut);font-size:14.5px}
 .wgrid a:hover{border-color:var(--lnk)}
+/* UX fixes from review */
+.eyebrow,.ucard .tag,.mega p{font-size:11.5px}
+.ucard .go,.index .go{display:inline-block;padding:10px 0;min-height:44px;line-height:24px}
+.facts li span{font-size:13px}
+a:focus-visible,button:focus-visible,.wgrid a:focus-visible{outline:2.5px solid #E3A92B;outline-offset:3px}
+@media(max-width:699px){footer li a,.site-foot li a{display:inline-block;padding:7px 0}}
+@media(prefers-color-scheme:dark){.ucard.feat{background:#173A35;border-color:#2A5550}.ucard{border-color:#2E4442}}
