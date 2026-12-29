@@ -10,3 +10,34 @@
 .fx-rise{opacity:0;transform:translateY(28px)}
 .fx-rise.fx-in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 @media(hover:none){.fx-tilt:active{transform:perspective(900px) translateZ(4px) scale(.99)}}
+/* Mega menu (desktop only) */
+.dd{position:relative;display:inline-block}
+.mega{display:none}
+@media(min-width:1000px){
+.mega{position:absolute;top:100%;left:-18px;min-width:280px;padding:16px 18px;background:var(--surf);border:1px solid var(--line);box-shadow:0 20px 40px -20px rgba(16,43,39,.35);z-index:50}
+.mega p{margin:0 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.mega a{display:block;padding:7px 0;font-size:15px;border:0}
+.mega .all{margin-top:6px;font-weight:600;color:var(--lnk)}
+.dd:hover .mega,.dd:focus-within .mega{display:block}}
+/* Updates cards */
+.upd{padding:64px 0;border-bottom:1px solid var(--line)}
+.ugrid{display:grid;gap:18px;margin-top:24px}
+@media(min-width:900px){.ugrid{grid-template-columns:1.4fr 1fr 1fr}}
+.ucard{background:var(--surf);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px}
+.ucard.feat{background:var(--deep);color:var(--on);border-color:var(--deep)}
+.ucard.feat h3{color:var(--on);font-size:26px}.ucard.feat p{color:#cfd8d2}.ucard.feat .go{color:#E3A92B}
+.ucard .tag{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lnk);font-weight:600}
+.ucard.feat .tag{color:#E3A92B}
+.ucard h3{margin:0;font-size:20px;line-height:1.25}
+.ucard p{margin:0;font-size:15px;color:var(--mut)}
+.ucard .meta{font-size:13px;margin-top:auto}
+.ucard .go{font-weight:600;font-size:14px;color:var(--lnk);text-decoration:none}
+/* Who are you grid */
+.who{padding:64px 0;background:var(--soft)}
+.wgrid{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:600px){.wgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.wgrid{grid-template-columns:repeat(3,1fr)}}
+.wgrid a{display:block;height:100%;padding:20px;background:var(--surf);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.wgrid b{display:block;font:500 21px "Playfair Display",Georgia,serif;margin-bottom:4px}
+.wgrid span{color:var(--mut);font-size:14.5px}
+.wgrid a:hover{border-color:var(--lnk)}

@@ -63,7 +63,7 @@
   }
 
   /* 2. Cards tilt in 3D towards the pointer. */
-  var cards = document.querySelectorAll('.index a, .folio, .facts li, .offices article, .office, .card');
+  var cards = document.querySelectorAll('.index a, .folio, .facts li, .offices article, .office, .card, .ucard, .wgrid a');
   cards.forEach(function(el){
     el.classList.add('fx-tilt');
     el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect();
