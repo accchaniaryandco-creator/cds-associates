@@ -242,8 +242,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif}h1{font-weight:400;letter-
 .site-head{background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{min-height:82px;gap:24px}
 .brand{flex-direction:column;align-items:flex-start;gap:7px;text-decoration:none;white-space:nowrap}
-.wm{font:500 24px/1 "Playfair Display",Georgia,serif;letter-spacing:-.04em;color:var(--ink)}.wm i{font-style:normal;color:#B69A62}
-.ws{font-size:9px;letter-spacing:.23em;font-weight:700;color:var(--mut)}
+.wm{font:600 20px/1.1 "DM Sans",system-ui,sans-serif;color:var(--ink)}
+.ws{font-size:12px;color:var(--mut)}
 .navbtn{border:1px solid var(--line);border-radius:0}
 #menu a{font-size:15px}
 .btn{border-radius:0;border-width:1px;font-size:13px;font-weight:700}
@@ -279,7 +279,7 @@ section{padding:88px 0}
 .site-foot h2{font-size:10px;letter-spacing:.18em;color:#C9B27F}
 .site-foot,.site-foot a,.site-foot p{font-size:13px}.site-foot a{color:#C3CEC8}
 @media(min-width:960px){.site-foot{padding-bottom:58px}#menu>a,#menu{display:flex;gap:25px;align-items:center}#menu a{padding:8px 0;border:0}#menu a:hover,#menu a[aria-current=page]{box-shadow:none;text-decoration:underline;text-decoration-color:#B69A62;text-underline-offset:7px}.navbtn{display:none}}
-@media(max-width:959px){#menu a{padding:12px 0;border-bottom:1px solid var(--line)}.ws{display:none}.wm{font-size:21px}.bar{min-height:70px}}
+@media(max-width:959px){#menu a{padding:12px 0;border-bottom:1px solid var(--line)}.ws{display:none}.wm{font-size:19px}.bar{min-height:70px}}
 @media(max-width:699px){.folio{box-shadow:none;max-width:none}section{padding:56px 0}}
 
 .index .ent{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:20px 0}
