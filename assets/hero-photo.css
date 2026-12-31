@@ -1,0 +1,20 @@
+/* Home banner with full-width office photo */
+.phero{position:relative;isolation:isolate;background:#0D211E;color:#F6F3EB;overflow:hidden}
+.phero picture,.phero img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.phero img{object-fit:cover;object-position:70% 50%}
+.phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,25,22,.93) 0,rgba(9,25,22,.84) 42%,rgba(9,25,22,.3) 78%,rgba(9,25,22,.3) 100%),linear-gradient(0deg,rgba(9,25,22,.92) 0,rgba(9,25,22,.75) 20%,transparent 42%)}
+.phero .wrap{position:relative;display:flex;flex-direction:column;min-height:min(78vh,720px);padding-top:92px}
+.phero h1{max-width:15ch;color:#fff;font-size:clamp(38px,5.4vw,68px);line-height:1.08}
+.phero p{max-width:56ch;color:#D9E0DB}.phero p.lead{color:#F0EEE6;margin-bottom:14px}
+.phero .btns{margin-top:26px}
+.phero .btn.fill{background:#fff;color:#102B27;border-color:#fff}
+.phero .arr{display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px -8px -6px 6px;border-radius:50%;background:#102B27}
+.phero .arr svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.pfacts{display:grid;grid-template-columns:.8fr 1fr 1.1fr 1.5fr;margin:auto 0 0;border-top:1px solid rgba(255,255,255,.28)}
+.pfacts div{padding:20px 20px 22px}.pfacts div+div{border-left:1px solid rgba(255,255,255,.28)}.pfacts div:first-child{padding-left:0}
+.pfacts dt{font-size:13px;color:#C3CEC7}.pfacts dd{margin:2px 0 0;font-size:17px;line-height:1.4;color:#fff;font-weight:500}
+.phero .pcap{position:absolute;right:20px;top:14px;margin:0;font-size:12px;color:#fff;background:rgba(9,25,22,.72);padding:3px 9px}
+.phero a:focus-visible{outline-color:#E3A92B}
+@media(min-width:700px){.phero .rise{padding-bottom:56px}}
+@media(max-width:959px){.pfacts{grid-template-columns:1fr 1fr}.pfacts div:nth-child(3){border-left:0;padding-left:0}.pfacts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.28)}}
+@media(max-width:699px){.phero .wrap{padding-top:64px;min-height:0}.phero::before{background:linear-gradient(0deg,rgba(9,25,22,.95) 0,rgba(9,25,22,.86) 55%,rgba(9,25,22,.7) 100%)}.pfacts{margin-top:36px}.pfacts div{padding:16px 14px 18px}.pfacts dd{font-size:15.5px}}
