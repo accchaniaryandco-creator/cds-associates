@@ -17,4 +17,5 @@
 .phero a:focus-visible{outline-color:#E3A92B}
 @media(min-width:700px){.phero .rise{padding-bottom:56px}}
 @media(max-width:959px){.pfacts{grid-template-columns:1fr 1fr}.pfacts div:nth-child(3){border-left:0;padding-left:0}.pfacts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.28)}}
+@media(max-width:1099px){.phero::before{background:linear-gradient(90deg,rgba(9,25,22,.93) 0,rgba(9,25,22,.84) 65%,rgba(9,25,22,.62) 100%),linear-gradient(0deg,rgba(9,25,22,.92) 0,rgba(9,25,22,.75) 20%,transparent 42%)}}
 @media(max-width:699px){.phero .wrap{padding-top:64px;min-height:0}.phero::before{background:linear-gradient(0deg,rgba(9,25,22,.95) 0,rgba(9,25,22,.86) 55%,rgba(9,25,22,.7) 100%)}.pfacts{margin-top:36px}.pfacts div{padding:16px 14px 18px}.pfacts dd{font-size:15.5px}}
