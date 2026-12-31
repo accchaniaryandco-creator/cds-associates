@@ -32,3 +32,16 @@
 .pagehead.photo .pcap{position:absolute;right:20px;top:14px;margin:0;font-size:12px;color:#fff;background:rgba(9,25,22,.8);padding:3px 9px}
 @media(max-width:1099px){.pagehead.photo::before{background:linear-gradient(90deg,rgba(9,25,22,.94) 0,rgba(9,25,22,.88) 70%,rgba(9,25,22,.72) 100%)}}
 @media(max-width:699px){.pagehead.photo{min-height:300px;padding:52px 0 40px}.pagehead.photo::before{background:linear-gradient(0deg,rgba(9,25,22,.95) 0,rgba(9,25,22,.86) 60%,rgba(9,25,22,.76) 100%)}}
+/* Services list photos; each grows into the banner of the page it opens */
+.index.photos a{grid-template-columns:104px 1fr;gap:4px 16px;align-items:start}
+.index.photos a::before{content:none;counter-increment:none}
+.index.photos img{grid-column:1;grid-row:1/span 3;width:100%;height:auto;aspect-ratio:10/7;object-fit:cover;display:block}
+.index.photos h3,.index.photos p,.index.photos .go{grid-column:2}
+@media(min-width:700px){.index.photos a{grid-template-columns:168px 1fr auto;grid-template-rows:auto 1fr;gap:4px 28px}.index.photos img{grid-row:1/span 2}.index.photos .go{grid-column:3;grid-row:1}.index.photos p{align-self:start}}
+@media(prefers-reduced-motion:no-preference){
+.site-head{view-transition-name:site-head}.dock{view-transition-name:dock}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(root),::view-transition-new(root),::view-transition-old(site-head),::view-transition-new(site-head){height:auto;object-fit:fill}
+}
