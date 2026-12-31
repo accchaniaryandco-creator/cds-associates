@@ -19,3 +19,16 @@
 @media(max-width:959px){.pfacts{grid-template-columns:1fr 1fr}.pfacts div:nth-child(3){border-left:0;padding-left:0}.pfacts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.28)}}
 @media(max-width:1099px){.phero::before{background:linear-gradient(90deg,rgba(9,25,22,.93) 0,rgba(9,25,22,.84) 65%,rgba(9,25,22,.62) 100%),linear-gradient(0deg,rgba(9,25,22,.92) 0,rgba(9,25,22,.75) 20%,transparent 42%)}}
 @media(max-width:699px){.phero .wrap{padding-top:64px;min-height:0}.phero::before{background:linear-gradient(0deg,rgba(9,25,22,.95) 0,rgba(9,25,22,.86) 55%,rgba(9,25,22,.7) 100%)}.pfacts{margin-top:36px}.pfacts div{padding:16px 14px 18px}.pfacts dd{font-size:15.5px}}
+/* Inner page banners */
+.pagehead.photo{position:relative;isolation:isolate;overflow:hidden;background:#0D211E;color:#F6F3EB;border-bottom:0;padding:44px 0 60px;display:flex;align-items:flex-end;min-height:clamp(330px,46vh,460px)}
+.pagehead.photo picture,.pagehead.photo img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.pagehead.photo img{object-fit:cover;object-position:60% 55%}
+.pagehead.photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,25,22,.94) 0,rgba(9,25,22,.88) 48%,rgba(9,25,22,.42) 82%,rgba(9,25,22,.3) 100%)}
+.pagehead.photo .wrap{width:100%}
+.pagehead.photo h1{color:#fff}.pagehead.photo p{max-width:58ch;color:#D9E0DB}.pagehead.photo p.lead{color:#F0EEE6}
+.pagehead.photo .eyebrow{color:#E3C27A}
+.pagehead.photo .crumbs,.pagehead.photo .crumbs a,.pagehead.photo .crumbs li{color:#E4E9E5}
+.pagehead.photo a:focus-visible{outline-color:#E3A92B}
+.pagehead.photo .pcap{position:absolute;right:20px;top:14px;margin:0;font-size:12px;color:#fff;background:rgba(9,25,22,.8);padding:3px 9px}
+@media(max-width:1099px){.pagehead.photo::before{background:linear-gradient(90deg,rgba(9,25,22,.94) 0,rgba(9,25,22,.88) 70%,rgba(9,25,22,.72) 100%)}}
+@media(max-width:699px){.pagehead.photo{min-height:300px;padding:52px 0 40px}.pagehead.photo::before{background:linear-gradient(0deg,rgba(9,25,22,.95) 0,rgba(9,25,22,.86) 60%,rgba(9,25,22,.76) 100%)}}
